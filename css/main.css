@@ -1,0 +1,98 @@
+/* =========================================
+   ATN - Análisis y Técnicas Numéricas
+   main.css — Variables, Reset, Base
+   ========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;600;800;900&display=swap');
+
+:root {
+  /* Palette */
+  --bg:        #060a14;
+  --surface:   #0d1424;
+  --surface2:  #111c30;
+  --border:    rgba(99,179,237,0.15);
+  --accent1:   #63b3ed;   /* cyan-blue */
+  --accent2:   #f6ad55;   /* amber */
+  --accent3:   #68d391;   /* green */
+  --accent4:   #fc8181;   /* red */
+  --text:      #e2e8f0;
+  --text-muted:#718096;
+  --text-dim:  #4a5568;
+
+  /* Typography */
+  --font-display: 'Outfit', sans-serif;
+  --font-mono:    'Space Mono', monospace;
+
+  /* Sizes */
+  --radius: 12px;
+  --radius-sm: 6px;
+  --transition: 0.25s cubic-bezier(0.4,0,0.2,1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--accent1); border-radius: 3px; }
+
+/* Selection */
+::selection { background: rgba(99,179,237,0.3); color: #fff; }
+
+/* Links */
+a { color: var(--accent1); text-decoration: none; transition: var(--transition); }
+a:hover { color: #fff; }
+
+/* Headings */
+h1,h2,h3,h4 { font-weight: 800; line-height: 1.2; }
+
+/* Utils */
+.hidden  { display: none !important; }
+.sr-only { position: absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); }
+
+/* ── Noise overlay ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 9999;
+  opacity: 0.4;
+}
+
+/* ── Grid background ── */
+body::after {
+  content: '';
+  position: fixed; inset: 0;
+  background-image:
+    linear-gradient(rgba(99,179,237,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(99,179,237,0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none; z-index: 0;
+}
+
+/* Glow blobs */
+.glow-orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.12;
+}
+.glow-orb-1 { width: 500px; height: 500px; background: var(--accent1); top: -100px; left: -100px; animation: drift1 20s ease-in-out infinite; }
+.glow-orb-2 { width: 400px; height: 400px; background: var(--accent2); bottom: -100px; right: -100px; animation: drift2 25s ease-in-out infinite; }
+
+@keyframes drift1 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(60px,40px)} }
+@keyframes drift2 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-40px,-60px)} }

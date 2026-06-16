@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATN — Análisis y Técnicas Numéricas | CECAR</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<!-- Atmospheric orbs -->
+<div class="glow-orb glow-orb-1"></div>
+<div class="glow-orb glow-orb-2"></div>
+
+<div id="app">
+
+  <!-- ══════════════════════ NAVBAR ══════════════════════ -->
+  <nav id="navbar">
+    <div class="nav-brand">
+      <div class="brand-icon">∫</div>
+      <span>ATN<span style="color:var(--accent1);">·</span>CECAR</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#" data-page="home" class="active">🏠 Inicio</a></li>
+      <li><a href="#" data-page="biseccion">📐 Bisección</a></li>
+      <li><a href="#" data-page="falsa-posicion">📉 Falsa Pos.</a></li>
+      <li><a href="#" data-page="newton">⚡ Newton</a></li>
+      <li><a href="#" data-page="secante">📏 Secante</a></li>
+      <li><a href="#" data-page="punto-fijo">🔁 Pto. Fijo</a></li>
+      <li><a href="#" data-page="muller">🧮 Müller</a></li>
+      <li><a href="#" data-page="comparacion"><span class="nav-badge">★</span> Comparar</a></li>
+      <li><a href="#" data-page="acerca">ℹ️ Acerca</a></li>
+    </ul>
+  </nav>
+
+  <!-- ══════════════════════ MAIN ══════════════════════ -->
+  <main id="main-content">
+
+    <!-- ── HOME ── -->
+    <section id="page-home" class="page active">
+      <div class="page-header">
+        <div class="label">CECAR — Corporación Universitaria del Caribe</div>
+        <h1>Análisis y Técnicas<br>Numéricas</h1>
+        <p>Software interactivo para búsqueda de raíces de funciones algebraicas, polinómicas, trigonométricas y exponenciales con todos los métodos vistos en clase.</p>
+      </div>
+
+      <div class="grid-3" style="margin-bottom:3rem;">
+        <div class="card" style="text-align:center;padding:2rem 1rem;">
+          <div style="font-size:2.8rem;font-weight:900;color:var(--accent1);font-family:var(--font-mono);">7</div>
+          <div style="font-size:0.85rem;color:var(--text-muted);margin-top:0.35rem;">Métodos Numéricos</div>
+        </div>
+        <div class="card" style="text-align:center;padding:2rem 1rem;">
+          <div style="font-size:2.8rem;font-weight:900;color:var(--accent2);font-family:var(--font-mono);">∞</div>
+          <div style="font-size:0.85rem;color:var(--text-muted);margin-top:0.35rem;">Funciones Soportadas</div>
+        </div>
+        <div class="card" style="text-align:center;padding:2rem 1rem;">
+          <div style="font-size:2.8rem;font-weight:900;color:var(--accent3);font-family:var(--font-mono);">ε</div>
+          <div style="font-size:0.85rem;color:var(--text-muted);margin-top:0.35rem;">Error por Iteración</div>
+        </div>
+      </div>
+
+      <div class="section-title">Métodos Implementados</div>
+      <div class="grid-auto" style="margin-bottom:3rem;">
+        <div class="card card-accent" data-page="biseccion" style="cursor:pointer;">
+          <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:.75rem;">
+            <span style="font-size:1.5rem;">📐</span>
+            <div><div style="font-weight:700;">Bisección</div><span class="badge badge-blue">Cerrado [a,b]</span></div>
+          </div>
+          <p style="font-size:.82rem;color:var(--text-muted);">Divide el intervalo hasta converger. Garantiza convergencia si f(a)·f(b) &lt; 0.</p>
+          <div class="formula-box" style="margin-top:.75rem;font-size:.78rem;">xr = (xl + xu) / 2</div>
+        </div>
+        <div class="card" style="border-left:3px solid var(--accent2);cursor:pointer;" data-page="falsa-posicion">
+          <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:.75rem;">
+            <span style="font-size:1.5rem;">📉</span>
+            <div><div style="font-weight:700;">Falsa Posición</div><span class="badge badge-amber">Cerrado [a,b]</span></div>
+          </div>
+          <p style="font-size:.82rem;color:var(--text-muted);">Mejora de bisección, usa la línea secante para mejor aproximación.</p>
+          <div class="formula-box" style="margin-top:.75rem;font-size:.74rem;border-color:var(--accent2);color:var(--accent2);">xr = xu - f(xu)·(xl-xu)/(f(xl)-f(xu))</div>
+        </div>
+        <div class="card" style="border-left:3px solid var(--accent3);cursor:pointer;" data-page="newton">
+          <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:.75rem;">
+            <span style="font-size:1.5rem;">⚡</span>
+            <div><div style="font-weight:700;">Newton-Raphson</div><span class="badge badge-green">Abierto</span></div>
+          </div>
+          <p style="font-size:.82rem;color:var(--text-muted);">Convergencia cuadrática. Incluye versión NR Modificado con segunda derivada.</p>
+          <div class="formula-box" style="margin-top:.75rem;font-size:.78rem;border-color:var(--accent3);color:var(--accent3);">x_{i+1} = x_i - f(x_i)/f'(x_i)</div>
+        </div>
+        <div class="card" style="border-left:3px solid #b794f4;cursor:pointer;" data-page="secante">
+          <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:.75rem;">
+            <span style="font-size:1.5rem;">📏</span>
+            <div><div style="font-weight:700;">Secante</div><span class="badge" style="background:rgba(183,148,244,.15);color:#b794f4;">Abierto</span></div>
+          </div>
+          <p style="font-size:.82rem;color:var(--text-muted);">Similar a NR pero sin derivada. Usa dos puntos para aproximar numéricamente.</p>
+          <div class="formula-box" style="margin-top:.75rem;font-size:.72rem;border-color:#b794f4;color:#b794f4;">x_{i+1} = x_i - f(x_i)(x_{i-1}-x_i)/(f(x_{i-1})-f(x_i))</div>
+        </div>
+        <div class="card" style="border-left:3px solid #f687b3;cursor:pointer;" data-page="punto-fijo">
+          <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:.75rem;">
+            <span style="font-size:1.5rem;">🔁</span>
+            <div><div style="font-weight:700;">Punto Fijo</div><span class="badge" style="background:rgba(246,135,179,.15);color:#f687b3;">Iterativo</span></div>
+          </div>
+          <p style="font-size:.82rem;color:var(--text-muted);">Reescribe f(x)=0 como x=g(x) e itera hasta converger.</p>
+          <div class="formula-box" style="margin-top:.75rem;font-size:.78rem;border-color:#f687b3;color:#f687b3;">x_{i+1} = g(x_i)</div>
+        </div>
+        <div class="card" style="border-left:3px solid var(--accent4);cursor:pointer;" data-page="muller">
+          <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:.75rem;">
+            <span style="font-size:1.5rem;">🧮</span>
+            <div><div style="font-weight:700;">Müller</div><span class="badge badge-red">Abierto</span></div>
+          </div>
+          <p style="font-size:.82rem;color:var(--text-muted);">Ajusta una parábola a 3 puntos. Halla raíces reales y complejas.</p>
+          <div class="formula-box" style="margin-top:.75rem;font-size:.78rem;border-color:var(--accent4);color:var(--accent4);">Ajuste cuadrático → raíz de parábola</div>
+        </div>
+        <div class="card" style="border-left:3px solid var(--accent2);cursor:pointer;grid-column:span 1;" data-page="comparacion">
+          <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:.75rem;">
+            <span style="font-size:1.5rem;">📊</span>
+            <div><div style="font-weight:700;">Comparación Global</div><span class="badge badge-amber">Todos los métodos</span></div>
+          </div>
+          <p style="font-size:.82rem;color:var(--text-muted);">Ejecuta los 7 métodos sobre la misma función y compara errores, raíces e iteraciones en gráficas combinadas.</p>
+        </div>
+      </div>
+
+      <div class="card card-accent" style="margin-bottom:2rem;">
+        <div class="section-title">Funciones soportadas</div>
+        <div class="grid-2">
+          <div>
+            <div class="formula-box"><div class="formula-title">Algebraica / Polinómica</div>2*x^3 - 7*x + 3 &nbsp;|&nbsp; x^4 - 5*x^2 + 4</div>
+            <div class="formula-box"><div class="formula-title">Trigonométrica</div>sin(x) - x/2 &nbsp;|&nbsp; cos(x) - x &nbsp;|&nbsp; tan(x) - 1</div>
+          </div>
+          <div>
+            <div class="formula-box"><div class="formula-title">Exponencial / Logarítmica</div>exp(-x) - x &nbsp;|&nbsp; ln(x+1) - 2*x + 4</div>
+            <div class="formula-box"><div class="formula-title">Compuesta</div>x*cos(x) - 2*x^2 + 3*x - 1</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">Inicio rápido</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;">
+          <div class="step-row"><div class="step-num">1</div><div class="step-content">Selecciona un método en la barra superior.</div></div>
+          <div class="step-row"><div class="step-num">2</div><div class="step-content">Ingresa tu función f(x) con notación matemática.</div></div>
+          <div class="step-row"><div class="step-num">3</div><div class="step-content">Configura parámetros (intervalo, tolerancia, iteraciones).</div></div>
+          <div class="step-row"><div class="step-num">4</div><div class="step-content">Presiona Calcular y analiza gráficas + tabla de errores.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── BISECCIÓN ── -->
+    <section id="page-biseccion" class="page">
+      <div class="page-header">
+        <div class="label">Método Cerrado</div>
+        <h1>Bisección</h1>
+        <p>Divide el intervalo [xl, xu] repetidamente hasta encontrar la raíz con la tolerancia deseada.</p>
+      </div>
+      <div class="formula-box" style="max-width:520px;margin:0 auto 2rem;">
+        <div class="formula-title">Fórmula</div>
+        xr = (xl + xu) / 2 &nbsp;→&nbsp; f(xl)·f(xr) &lt; 0 → xu=xr, sino xl=xr
+      </div>
+      <div class="grid-2" style="margin-bottom:1.5rem;">
+        <div class="card">
+          <div class="section-title">Parámetros de entrada</div>
+          <div class="form-group"><label class="form-label">f(x)</label><input id="bis-expr" class="form-control" placeholder="2*x^3 - 7*x + 3" value="2*x^3 - 7*x + 3"><div class="input-hint">Usa: sin, cos, tan, exp, ln, sqrt, ^</div></div>
+          <div class="grid-2">
+            <div class="form-group"><label class="form-label">Xl (límite inferior)</label><input id="bis-xl" class="form-control" type="number" value="1" step="any"></div>
+            <div class="form-group"><label class="form-label">Xu (límite superior)</label><input id="bis-xu" class="form-control" type="number" value="2" step="any"></div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group"><label class="form-label">Tolerancia Ea%</label><input id="bis-tol" class="form-control" type="number" value="0.0001" step="any"></div>
+            <div class="form-group"><label class="form-label">Máx. Iteraciones</label><input id="bis-iter" class="form-control" type="number" value="100" min="1"></div>
+          </div>
+          <button id="bis-btn" class="btn btn-primary btn-block btn-lg">Calcular Raíz</button>
+        </div>
+        <div class="card">
+          <div class="section-title">Descripción del método</div>
+          <div class="step-row"><div class="step-num">1</div><div class="step-content">Verifica que f(xl)·f(xu) &lt; 0 (signos opuestos)</div></div>
+          <div class="step-row"><div class="step-num">2</div><div class="step-content">Calcula xr = (xl + xu) / 2</div></div>
+          <div class="step-row"><div class="step-num">3</div><div class="step-content">Si f(xl)·f(xr) &lt; 0 → xu = xr, sino xl = xr</div></div>
+          <div class="step-row"><div class="step-num">4</div><div class="step-content">Repite hasta Ea % &lt; tolerancia</div></div>
+          <div class="alert alert-info" style="margin-top:1rem;">ℹ El número de iteraciones garantizado: n ≥ log₂((xu-xl)/tol)</div>
+        </div>
+      </div>
+      <div id="bis-result"></div>
+      <div class="grid-2" style="margin:1.5rem 0;">
+        <div class="card">
+          <div class="section-title">Gráfica de f(x)</div>
+          <div class="chart-container" style="height:300px;"><canvas id="bis-chart-fn"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="section-title">Error vs Iteración</div>
+          <div class="chart-container" style="height:300px;"><canvas id="bis-chart-err"></canvas></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="section-title">Tabla de Iteraciones</div>
+        <div id="bis-table"><p style="color:var(--text-dim);font-size:.85rem;">Ejecuta el método para ver la tabla.</p></div>
+      </div>
+    </section>
+
+    <!-- ── FALSA POSICIÓN ── -->
+    <section id="page-falsa-posicion" class="page">
+      <div class="page-header">
+        <div class="label">Método Cerrado</div>
+        <h1>Falsa Posición</h1>
+        <p>Usa la línea secante entre [xl, xu] para obtener una mejor aproximación que bisección.</p>
+      </div>
+      <div class="formula-box" style="max-width:600px;margin:0 auto 2rem;font-size:.85rem;">
+        <div class="formula-title">Fórmula</div>
+        xr = xu − f(xu) · (xl − xu) / [f(xl) − f(xu)]
+      </div>
+      <div class="grid-2" style="margin-bottom:1.5rem;">
+        <div class="card">
+          <div class="section-title">Parámetros de entrada</div>
+          <div class="form-group"><label class="form-label">f(x)</label><input id="fp-expr" class="form-control" placeholder="ln(x+1) - 2*x + 4" value="2*x^3 - 7*x + 3"><div class="input-hint">Usa: sin, cos, exp, ln, sqrt, ^</div></div>
+          <div class="grid-2">
+            <div class="form-group"><label class="form-label">Xl</label><input id="fp-xl" class="form-control" type="number" value="1" step="any"></div>
+            <div class="form-group"><label class="form-label">Xu</label><input id="fp-xu" class="form-control" type="number" value="2" step="any"></div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group"><label class="form-label">Tolerancia Ea%</label><input id="fp-tol" class="form-control" type="number" value="0.0001" step="any"></div>
+            <div class="form-group"><label class="form-label">Máx. Iter.</label><input id="fp-iter" class="form-control" type="number" value="100" min="1"></div>
+          </div>
+          <button id="fp-btn" class="btn btn-primary btn-block btn-lg" style="background:linear-gradient(135deg,var(--accent2),#dd6b20);color:#000;">Calcular Raíz</button>
+        </div>
+        <div class="card">
+          <div class="section-title">Algoritmo</div>
+          <div class="step-row"><div class="step-num">1</div><div class="step-content">Verifica f(xl)·f(xu) &lt; 0</div></div>
+          <div class="step-row"><div class="step-num">2</div><div class="step-content">Calcula xr usando la fórmula de la línea secante</div></div>
+          <div class="step-row"><div class="step-num">3</div><div class="step-content">Determina nuevo subintervalo según signos de f</div></div>
+          <div class="step-row"><div class="step-num">4</div><div class="step-content">Calcula Ea y repite hasta tolerancia</div></div>
+          <div class="alert alert-warning" style="margin-top:1rem;">⚠ Puede converger lentamente en funciones muy curvas (estancamiento).</div>
+        </div>
+      </div>
+      <div id="fp-result"></div>
+      <div class="grid-2" style="margin:1.5rem 0;">
+        <div class="card"><div class="section-title">Gráfica de f(x)</div><div class="chart-container" style="height:300px;"><canvas id="fp-chart-fn"></canvas></div></div>
+        <div class="card"><div class="section-title">Error vs Iteración</div><div class="chart-container" style="height:300px;"><canvas id="fp-chart-err"></canvas></div></div>
+      </div>
+      <div class="card"><div class="section-title">Tabla de Iteraciones</div><div id="fp-table"><p style="color:var(--text-dim);font-size:.85rem;">Ejecuta el método para ver la tabla.</p></div></div>
+    </section>
+
+    <!-- ── NEWTON-RAPHSON ── -->
+    <section id="page-newton" class="page">
+      <div class="page-header">
+        <div class="label">Método Abierto</div>
+        <h1>Newton-Raphson &amp; NR Modificado</h1>
+        <p>Convergencia cuadrática usando la derivada. El NR Modificado usa f'' para raíces múltiples.</p>
+      </div>
+      <div class="grid-2" style="margin-bottom:1rem;">
+        <div class="formula-box"><div class="formula-title">Newton-Raphson</div>x_{i+1} = x_i − f(x_i) / f'(x_i)</div>
+        <div class="formula-box" style="border-color:var(--accent3);color:var(--accent3);"><div class="formula-title">NR Modificado</div>x_{i+1} = x_i − f(x_i)·f'(x_i) / [f'(x_i)² − f(x_i)·f''(x_i)]</div>
+      </div>
+      <div class="grid-2" style="margin-bottom:1.5rem;">
+        <div class="card">
+          <div class="section-title">Parámetros</div>
+          <div class="form-group"><label class="form-label">f(x)</label><input id="nr-expr" class="form-control" placeholder="2*x^3 - 7*x + 3" value="2*x^3 - 7*x + 3"></div>
+          <div class="form-group"><label class="form-label">Valor inicial x₀</label><input id="nr-x0" class="form-control" type="number" value="1.5" step="any"></div>
+          <div class="grid-2">
+            <div class="form-group"><label class="form-label">Tolerancia Ea%</label><input id="nr-tol" class="form-control" type="number" value="0.0001" step="any"></div>
+            <div class="form-group"><label class="form-label">Máx. Iter.</label><input id="nr-iter" class="form-control" type="number" value="100" min="1"></div>
+          </div>
+          <div class="input-hint" style="margin-bottom:.75rem;">La derivada f'(x) se calcula numéricamente (diferencia central)</div>
+          <button id="nr-btn" class="btn btn-success btn-block btn-lg">Calcular ambos métodos</button>
+        </div>
+        <div class="card">
+          <div class="section-title">Consideraciones</div>
+          <div class="step-row"><div class="step-num">1</div><div class="step-content">Elige x₀ cerca de la raíz esperada</div></div>
+          <div class="step-row"><div class="step-num">2</div><div class="step-content">Si f'(x₀) ≈ 0 el método diverge</div></div>
+          <div class="step-row"><div class="step-num">3</div><div class="step-content">NRM es superior para raíces múltiples</div></div>
+          <div class="step-row"><div class="step-num">4</div><div class="step-content">Convergencia cuadrática (≈2× más dígitos/iter)</div></div>
+          <div class="alert alert-success" style="margin-top:1rem;">✓ El más rápido entre los métodos cuando converge.</div>
+        </div>
+      </div>
+      <div id="nr-result"></div>
+
+      <!-- Tab bar NR / NRM -->
+      <div class="tab-bar" style="margin-top:1.5rem;">
+        <button class="tab-btn active" data-tab="nr-tab1">Newton-Raphson</button>
+        <button class="tab-btn" data-tab="nr-tab2">NR Modificado</button>
+        <button class="tab-btn" data-tab="nr-tab3">Gráficas</button>
+      </div>
+
+      <div id="nr-tab1" class="tab-content active">
+        <div class="card"><div class="section-title">Tabla — Newton-Raphson</div><div id="nr-table"><p style="color:var(--text-dim);font-size:.85rem;">Ejecuta el cálculo.</p></div></div>
+      </div>
+      <div id="nr-tab2" class="tab-content">
+        <div id="nrm-result"></div>
+        <div class="card" style="margin-top:1rem;"><div class="section-title">Tabla — NR Modificado</div><div id="nrm-table"><p style="color:var(--text-dim);font-size:.85rem;">Ejecuta el cálculo.</p></div></div>
+        <div class="card" style="margin-top:1rem;"><div class="section-title">Error NRM vs Iteración</div><div class="chart-container" style="height:280px;"><canvas id="nrm-chart-err"></canvas></div></div>
+      </div>
+      <div id="nr-tab3" class="tab-content">
+        <div class="grid-2">
+          <div class="card"><div class="section-title">Gráfica de f(x)</div><div class="chart-container" style="height:300px;"><canvas id="nr-chart-fn"></canvas></div></div>
+          <div class="card"><div class="section-title">Error NR vs Iteración</div><div class="chart-container" style="height:300px;"><canvas id="nr-chart-err"></canvas></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SECANTE ── -->
+    <section id="page-secante" class="page">
+      <div class="page-header">
+        <div class="label">Método Abierto</div>
+        <h1>Método de la Secante</h1>
+        <p>Aproxima la derivada usando dos puntos. No requiere calcular f'(x) analíticamente.</p>
+      </div>
+      <div class="formula-box" style="max-width:620px;margin:0 auto 2rem;font-size:.85rem;border-color:#b794f4;color:#b794f4;">
+        <div class="formula-title">Fórmula</div>
+        x_{i+1} = x_i − f(x_i) · (x_{i-1} − x_i) / [f(x_{i-1}) − f(x_i)]
+      </div>
+      <div class="grid-2" style="margin-bottom:1.5rem;">
+        <div class="card">
+          <div class="section-title">Parámetros</div>
+          <div class="form-group"><label class="form-label">f(x)</label><input id="sec-expr" class="form-control" placeholder="sin(x) - x^2 + 1" value="sin(x) - x/2"></div>
+          <div class="grid-2">
+            <div class="form-group"><label class="form-label">x₀</label><input id="sec-x0" class="form-control" type="number" value="0.5" step="any"></div>
+            <div class="form-group"><label class="form-label">x₁</label><input id="sec-x1" class="form-control" type="number" value="1.5" step="any"></div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group"><label class="form-label">Tolerancia Ea%</label><input id="sec-tol" class="form-control" type="number" value="0.0001" step="any"></div>
+            <div class="form-group"><label class="form-label">Máx. Iter.</label><input id="sec-iter" class="form-control" type="number" value="100" min="1"></div>
+          </div>
+          <button id="sec-btn" class="btn btn-block btn-lg" style="background:linear-gradient(135deg,#b794f4,#805ad5);color:#fff;">Calcular Raíz</button>
+        </div>
+        <div class="card">
+          <div class="section-title">Algoritmo</div>
+          <div class="step-row"><div class="step-num">1</div><div class="step-content">Inicia con dos estimados x₀ y x₁</div></div>
+          <div class="step-row"><div class="step-num">2</div><div class="step-content">Calcula la pendiente de la secante entre ellos</div></div>
+          <div class="step-row"><div class="step-num">3</div><div class="step-content">Encuentra la intersección de la secante con y=0</div></div>
+          <div class="step-row"><div class="step-num">4</div><div class="step-content">Actualiza x₀←x₁, x₁←xnew y repite</div></div>
+          <div class="alert alert-info" style="margin-top:1rem;">ℹ Orden de convergencia ≈ 1.618 (razón áurea). Más rápido que Bisección, sin necesitar f'.</div>
+        </div>
+      </div>
+      <div id="sec-result"></div>
+      <div class="grid-2" style="margin:1.5rem 0;">
+        <div class="card"><div class="section-title">Gráfica de f(x)</div><div class="chart-container" style="height:300px;"><canvas id="sec-chart-fn"></canvas></div></div>
+        <div class="card"><div class="section-title">Error vs Iteración</div><div class="chart-container" style="height:300px;"><canvas id="sec-chart-err"></canvas></div></div>
+      </div>
+      <div class="card"><div class="section-title">Tabla de Iteraciones</div><div id="sec-table"><p style="color:var(--text-dim);font-size:.85rem;">Ejecuta el método.</p></div></div>
+    </section>
+
+    <!-- ── PUNTO FIJO ── -->
+    <section id="page-punto-fijo" class="page">
+      <div class="page-header">
+        <div class="label">Iteración Simple</div>
+        <h1>Método de Punto Fijo</h1>
+        <p>Reescribe f(x)=0 como x=g(x) e itera hasta que la solución converja. Converge si |g'(x*)| &lt; 1.</p>
+      </div>
+      <div class="grid-2" style="margin-bottom:1rem;">
+        <div class="formula-box" style="border-color:#f687b3;color:#f687b3;"><div class="formula-title">Forma iterativa</div>x_{i+1} = g(x_i)</div>
+        <div class="formula-box"><div class="formula-title">Condición de convergencia</div>|g'(x*)| &lt; 1</div>
+      </div>
+      <div class="grid-2" style="margin-bottom:1.5rem;">
+        <div class="card">
+          <div class="section-title">Parámetros</div>
+          <div class="form-group"><label class="form-label">f(x) (referencia)</label><input id="pf-expr" class="form-control" placeholder="x^2 - 2*x - 3" value="x^2 - 2*x - 3"><div class="input-hint">Solo para graficar f(x)</div></div>
+          <div class="form-group"><label class="form-label">g(x) — función de iteración</label><input id="pf-gexpr" class="form-control" placeholder="sqrt(2*x + 3)" value="sqrt(2*x + 3)"><div class="input-hint">Despeja x de f(x)=0 → x = g(x)</div></div>
+          <div class="form-group"><label class="form-label">x₀ — valor inicial</label><input id="pf-x0" class="form-control" type="number" value="1" step="any"></div>
+          <div class="grid-2">
+            <div class="form-group"><label class="form-label">Tolerancia Ea%</label><input id="pf-tol" class="form-control" type="number" value="0.001" step="any"></div>
+            <div class="form-group"><label class="form-label">Máx. Iter.</label><input id="pf-iter" class="form-control" type="number" value="100" min="1"></div>
+          </div>
+          <button id="pf-btn" class="btn btn-block btn-lg" style="background:linear-gradient(135deg,#f687b3,#d53f8c);color:#fff;">Calcular Raíz</button>
+        </div>
+        <div class="card">
+          <div class="section-title">Pasos para construir g(x)</div>
+          <div class="step-row"><div class="step-num">1</div><div class="step-content">Parte de f(x)=0</div></div>
+          <div class="step-row"><div class="step-num">2</div><div class="step-content">Despeja la x de algún término: x = g(x)</div></div>
+          <div class="step-row"><div class="step-num">3</div><div class="step-content">Verifica |g'(x)| &lt; 1 cerca de la raíz</div></div>
+          <div class="step-row"><div class="step-num">4</div><div class="step-content">Itera x_{n+1} = g(x_n) hasta converger</div></div>
+          <div class="alert alert-warning" style="margin-top:1rem;">⚠ Si |g'(x)| ≥ 1, diverge. Prueba con otra forma de g(x).</div>
+          <p style="font-size:.78rem;color:var(--text-dim);margin-top:.75rem;">Ejemplo: f(x)=x²-2x-3=0 → x=√(2x+3) ó x=(x²-3)/2</p>
+        </div>
+      </div>
+      <div id="pf-result"></div>
+      <div class="grid-2" style="margin:1.5rem 0;">
+        <div class="card"><div class="section-title">Gráfica de f(x)</div><div class="chart-container" style="height:300px;"><canvas id="pf-chart-fn"></canvas></div></div>
+        <div class="card"><div class="section-title">Error vs Iteración</div><div class="chart-container" style="height:300px;"><canvas id="pf-chart-err"></canvas></div></div>
+      </div>
+      <div class="card"><div class="section-title">Tabla de Iteraciones</div><div id="pf-table"><p style="color:var(--text-dim);font-size:.85rem;">Ejecuta el método.</p></div></div>
+    </section>
+
+    <!-- ── MÜLLER ── -->
+    <section id="page-muller" class="page">
+      <div class="page-header">
+        <div class="label">Método Abierto</div>
+        <h1>Método de Müller</h1>
+        <p>Ajusta una parábola a tres puntos y encuentra su intersección con y=0. Halla raíces reales y complejas.</p>
+      </div>
+      <div class="formula-box" style="max-width:600px;margin:0 auto 2rem;font-size:.82rem;border-color:var(--accent4);color:var(--accent4);">
+        <div class="formula-title">Fórmula</div>
+        h₀=x₁-x₀, h₁=x₂-x₁ | δ₀=(f₁-f₀)/h₀, δ₁=(f₂-f₁)/h₁ | a=(δ₁-δ₀)/(h₁+h₀) | x = x₂ - 2c/(b±√(b²-4ac))
+      </div>
+      <div class="grid-2" style="margin-bottom:1.5rem;">
+        <div class="card">
+          <div class="section-title">Parámetros</div>
+          <div class="form-group"><label class="form-label">f(x)</label><input id="mul-expr" class="form-control" placeholder="x^3 - 13*x - 12" value="x^3 - 13*x - 12"></div>
+          <div class="grid-3">
+            <div class="form-group"><label class="form-label">x₀</label><input id="mul-x0" class="form-control" type="number" value="4.5" step="any"></div>
+            <div class="form-group"><label class="form-label">x₁</label><input id="mul-x1" class="form-control" type="number" value="5.5" step="any"></div>
+            <div class="form-group"><label class="form-label">x₂</label><input id="mul-x2" class="form-control" type="number" value="5" step="any"></div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group"><label class="form-label">Tolerancia Ea%</label><input id="mul-tol" class="form-control" type="number" value="0.0001" step="any"></div>
+            <div class="form-group"><label class="form-label">Máx. Iter.</label><input id="mul-iter" class="form-control" type="number" value="100" min="1"></div>
+          </div>
+          <button id="mul-btn" class="btn btn-danger btn-block btn-lg">Calcular Raíz</button>
+        </div>
+        <div class="card">
+          <div class="section-title">Ventajas del método</div>
+          <div class="step-row"><div class="step-num">✓</div><div class="step-content">Encuentra raíces complejas (discriminante negativo)</div></div>
+          <div class="step-row"><div class="step-num">✓</div><div class="step-content">Convergencia superlineal (orden ≈ 1.84)</div></div>
+          <div class="step-row"><div class="step-num">✓</div><div class="step-content">No requiere derivada de f(x)</div></div>
+          <div class="step-row"><div class="step-num">✓</div><div class="step-content">Más robusto que NR en funciones mal comportadas</div></div>
+          <div class="alert alert-info" style="margin-top:1rem;">ℹ Para raíces complejas, el resultado real es la parte real de la raíz compleja.</div>
+        </div>
+      </div>
+      <div id="mul-result"></div>
+      <div class="grid-2" style="margin:1.5rem 0;">
+        <div class="card"><div class="section-title">Gráfica de f(x)</div><div class="chart-container" style="height:300px;"><canvas id="mul-chart-fn"></canvas></div></div>
+        <div class="card"><div class="section-title">Error vs Iteración</div><div class="chart-container" style="height:300px;"><canvas id="mul-chart-err"></canvas></div></div>
+      </div>
+      <div class="card"><div class="section-title">Tabla de Iteraciones</div><div id="mul-table"><p style="color:var(--text-dim);font-size:.85rem;">Ejecuta el método.</p></div></div>
+    </section>
+
+    <!-- ── COMPARACIÓN ── -->
+    <section id="page-comparacion" class="page">
+      <div class="page-header">
+        <div class="label">Análisis Comparativo</div>
+        <h1>Comparación de Métodos</h1>
+        <p>Ejecuta los 7 métodos sobre la misma función y visualiza sus resultados en gráficas combinadas para determinar el mejor.</p>
+      </div>
+      <div class="grid-2" style="margin-bottom:1.5rem;">
+        <div class="card">
+          <div class="section-title">Función y parámetros</div>
+          <div class="form-group"><label class="form-label">f(x)</label><input id="cmp-expr" class="form-control" placeholder="2*x^3 - 7*x + 3" value="2*x^3 - 7*x + 3"></div>
+          <div class="form-group"><label class="form-label">g(x) — para Punto Fijo (opcional)</label><input id="cmp-gexpr" class="form-control" placeholder="(7*x - 3)^(1/3) / 2^(1/3)"></div>
+          <div class="grid-2">
+            <div class="form-group"><label class="form-label">Xl (métodos cerrados)</label><input id="cmp-xl" class="form-control" type="number" value="1" step="any"></div>
+            <div class="form-group"><label class="form-label">Xu (métodos cerrados)</label><input id="cmp-xu" class="form-control" type="number" value="2" step="any"></div>
+          </div>
+          <div class="grid-3">
+            <div class="form-group"><label class="form-label">x₀</label><input id="cmp-x0" class="form-control" type="number" value="1.5" step="any"></div>
+            <div class="form-group"><label class="form-label">x₁</label><input id="cmp-x1" class="form-control" type="number" value="2" step="any"></div>
+            <div class="form-group"><label class="form-label">x₂</label><input id="cmp-x2" class="form-control" type="number" value="1.75" step="any"></div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group"><label class="form-label">Tolerancia Ea%</label><input id="cmp-tol" class="form-control" type="number" value="0.0001" step="any"></div>
+            <div class="form-group"><label class="form-label">Máx. Iter.</label><input id="cmp-iter" class="form-control" type="number" value="50" min="1"></div>
+          </div>
+          <button id="cmp-btn" class="btn btn-primary btn-block btn-lg">&#9654; Comparar Todos los Métodos</button>
+        </div>
+        <div class="card">
+          <div class="section-title">Métricas comparadas</div>
+          <div class="step-row"><div class="step-num">📍</div><div class="step-content"><strong>Raíz encontrada</strong> — valor de x donde f(x)≈0</div></div>
+          <div class="step-row"><div class="step-num">ε</div><div class="step-content"><strong>Error relativo final</strong> — Ea% en la última iteración</div></div>
+          <div class="step-row"><div class="step-num">n</div><div class="step-content"><strong>Iteraciones</strong> — cuántos pasos necesitó cada método</div></div>
+          <div class="step-row"><div class="step-num">📈</div><div class="step-content"><strong>Convergencia</strong> — velocidad de caída del error</div></div>
+          <div class="alert alert-success" style="margin-top:1rem;">★ La gráfica de error logarítmico permite comparar visualmente la velocidad de convergencia de cada método.</div>
+        </div>
+      </div>
+      <div class="card" style="margin-bottom:1.5rem;">
+        <div class="section-title">Resumen de Resultados</div>
+        <div id="cmp-summary"><p style="color:var(--text-dim);font-size:.85rem;">Ejecuta la comparación para ver los resultados.</p></div>
+      </div>
+      <div class="grid-2" style="margin-bottom:1.5rem;">
+        <div class="card"><div class="section-title">Raíces encontradas sobre f(x)</div><div class="chart-container" style="height:340px;"><canvas id="cmp-chart-fn"></canvas></div></div>
+        <div class="card"><div class="section-title">Convergencia de errores (escala logarítmica)</div><div class="chart-container" style="height:340px;"><canvas id="cmp-chart-err"></canvas></div></div>
+      </div>
+    </section>
+
+    <!-- ── ACERCA DE ── -->
+    <section id="page-acerca" class="page">
+      <div class="page-header">
+        <div class="label">Información del Proyecto</div>
+        <h1>Acerca del Software</h1>
+      </div>
+      <div class="grid-2" style="margin-bottom:2rem;">
+        <div class="card">
+          <div class="section-title">Identificación</div>
+          <table style="width:100%;font-size:.875rem;border-collapse:collapse;">
+            <tr><td style="color:var(--text-muted);padding:.4rem 0;width:140px;">Asignatura</td><td style="color:var(--text);font-weight:600;">Análisis y Técnicas Numéricas</td></tr>
+            <tr><td style="color:var(--text-muted);padding:.4rem 0;">Universidad</td><td style="color:var(--text);">Corporación Universitaria del Caribe — CECAR</td></tr>
+            <tr><td style="color:var(--text-muted);padding:.4rem 0;">Facultad</td><td style="color:var(--text);">Ciencias Básicas, Ingeniería y Arquitectura</td></tr>
+            <tr><td style="color:var(--text-muted);padding:.4rem 0;">Docente</td><td style="color:var(--text);">Ing. Carlos Cohen M.</td></tr>
+            <tr><td style="color:var(--text-muted);padding:.4rem 0;">Versión</td><td><span class="badge badge-green">v1.0 — 2025</span></td></tr>
+            <tr><td style="color:var(--text-muted);padding:.4rem 0;">Tecnologías</td><td><span class="badge badge-blue">HTML5</span> <span class="badge badge-amber">CSS3</span> <span class="badge badge-green">JavaScript</span></td></tr>
+          </table>
+        </div>
+        <div class="card">
+          <div class="section-title">Descripción General</div>
+          <p style="font-size:.875rem;color:var(--text-muted);line-height:1.8;">Este software implementa todos los métodos numéricos para búsqueda de raíces vistos durante el curso de ATN. Permite ingresar cualquier función algebraica, polinómica, trigonométrica o exponencial y resolverla usando siete métodos distintos, con visualización gráfica, tabla de iteraciones y análisis de errores por método.</p>
+          <div class="alert alert-info" style="margin-top:1rem;">El proyecto fue desarrollado como entrega del Proyecto Final del curso con un valor del 20% de la nota del 2do corte.</div>
+        </div>
+      </div>
+      <div class="card" style="margin-bottom:1.5rem;">
+        <div class="section-title">Métodos Numéricos Implementados</div>
+        <div class="grid-2">
+          <div>
+            <div class="step-row"><div class="step-num">1</div><div class="step-content"><strong>Bisección</strong> — Método cerrado. Divide el intervalo [a,b] repetidamente.</div></div>
+            <div class="step-row"><div class="step-num">2</div><div class="step-content"><strong>Falsa Posición</strong> — Método cerrado. Usa interpolación lineal entre extremos.</div></div>
+            <div class="step-row"><div class="step-num">3</div><div class="step-content"><strong>Newton-Raphson</strong> — Método abierto. Convergencia cuadrática con f'(x).</div></div>
+            <div class="step-row"><div class="step-num">4</div><div class="step-content"><strong>Newton-Raphson Modificado</strong> — Usa f'' para raíces múltiples.</div></div>
+          </div>
+          <div>
+            <div class="step-row"><div class="step-num">5</div><div class="step-content"><strong>Secante</strong> — Aproxima la derivada sin calcularla analíticamente.</div></div>
+            <div class="step-row"><div class="step-num">6</div><div class="step-content"><strong>Punto Fijo</strong> — Iteración simple x=g(x). Requiere |g'(x*)| &lt; 1.</div></div>
+            <div class="step-row"><div class="step-num">7</div><div class="step-content"><strong>Müller</strong> — Ajuste cuadrático. Halla raíces reales y complejas.</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="margin-bottom:1.5rem;">
+        <div class="section-title">Manual de Uso</div>
+        <div class="grid-2">
+          <div>
+            <h4 style="font-size:.9rem;margin-bottom:.5rem;color:var(--accent1);">Ingresar una función</h4>
+            <p style="font-size:.82rem;color:var(--text-muted);margin-bottom:.75rem;">Escribe la función f(x) en el campo de texto usando la siguiente notación:</p>
+            <div class="formula-box" style="font-size:.78rem;"><div class="formula-title">Operadores soportados</div>
+              + − * / ^ (potencia) | sin cos tan exp ln sqrt abs<br>
+              pi → Math.PI | e → Math.E<br>
+              Ejemplo: 2*x^3 - 7*x + 3
+            </div>
+          </div>
+          <div>
+            <h4 style="font-size:.9rem;margin-bottom:.5rem;color:var(--accent2);">Parámetros por método</h4>
+            <ul style="font-size:.82rem;color:var(--text-muted);list-style:none;line-height:2;">
+              <li>📐 <strong>Bisección / Falsa Posición:</strong> xl, xu, tolerancia, maxIter</li>
+              <li>⚡ <strong>Newton-Raphson (y NRM):</strong> x₀, tolerancia, maxIter</li>
+              <li>📏 <strong>Secante:</strong> x₀, x₁, tolerancia, maxIter</li>
+              <li>🔁 <strong>Punto Fijo:</strong> g(x), x₀, tolerancia, maxIter</li>
+              <li>🧮 <strong>Müller:</strong> x₀, x₁, x₂, tolerancia, maxIter</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="text-align:center;padding:2.5rem;">
+        <div style="font-size:3rem;margin-bottom:1rem;">∫</div>
+        <h2 style="font-size:1.5rem;margin-bottom:.5rem;">ATN — Análisis y Técnicas Numéricas</h2>
+        <p style="color:var(--text-muted);font-size:.875rem;">CECAR · Sincelejo, Sucre · 2025</p>
+        <div style="margin-top:1rem;">
+          <span class="badge badge-blue">HTML5</span>
+          <span class="badge badge-amber">CSS3</span>
+          <span class="badge badge-green">Vanilla JS</span>
+          <span class="badge badge-red">Chart.js</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ══════════════════════ FOOTER ══════════════════════ -->
+  <footer id="footer">
+    <span>ATN</span> · Corporación Universitaria del Caribe — CECAR · Ing. Carlos Cohen M. · 2025
+  </footer>
+
+</div><!-- /#app -->
+
+<!-- JS -->
+<script src="js/math-engine.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/ui.js"></script>
+
+<!-- Tab switching -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.tab;
+      const parent = btn.closest('section');
+      parent.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      parent.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(target)?.classList.add('active');
+    });
+  });
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!-- html/home.html — included via JS innerHTML or iframe -->
+<!-- This is the HOME page section, rendered inside #page-home -->
+
+<div class="page-header">
+  <div class="label">CECAR — Corporación Universitaria del Caribe</div>
+  <h1>Análisis y Técnicas Numéricas</h1>
+  <p>Software interactivo para búsqueda de raíces de funciones algebraicas, polinómicas, trigonométricas y exponenciales.</p>
+</div>
+
+<!-- Hero stats -->
+<div class="grid-3" style="margin-bottom:3rem;">
+  <div class="card" style="text-align:center;padding:2rem 1rem;">
+    <div style="font-size:2.5rem;font-weight:900;color:var(--accent1);font-family:var(--font-mono);">7</div>
+    <div style="font-size:0.85rem;color:var(--text-muted);margin-top:0.35rem;">Métodos Numéricos</div>
+  </div>
+  <div class="card" style="text-align:center;padding:2rem 1rem;">
+    <div style="font-size:2.5rem;font-weight:900;color:var(--accent2);font-family:var(--font-mono);">∞</div>
+    <div style="font-size:0.85rem;color:var(--text-muted);margin-top:0.35rem;">Funciones soportadas</div>
+  </div>
+  <div class="card" style="text-align:center;padding:2rem 1rem;">
+    <div style="font-size:2.5rem;font-weight:900;color:var(--accent3);font-family:var(--font-mono);">ε</div>
+    <div style="font-size:0.85rem;color:var(--text-muted);margin-top:0.35rem;">Error calculado por método</div>
+  </div>
+</div>
+
+<!-- Method cards -->
+<div class="section-title">Métodos implementados</div>
+<div class="grid-auto" style="margin-bottom:3rem;">
+
+  <div class="card card-accent method-home-card" data-page="biseccion" style="cursor:pointer;">
+    <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.75rem;">
+      <span style="font-size:1.5rem;">📐</span>
+      <div>
+        <div style="font-weight:700;font-size:0.95rem;">Bisección</div>
+        <span class="badge badge-blue">Cerrado</span>
+      </div>
+    </div>
+    <p style="font-size:0.82rem;color:var(--text-muted);">Método cerrado [a,b]. Divide el intervalo hasta converger a la raíz. Garantiza convergencia si f(a)·f(b) &lt; 0.</p>
+    <div style="margin-top:1rem;font-size:0.75rem;color:var(--text-dim);font-family:var(--font-mono);">xr = (xl + xu) / 2</div>
+  </div>
+
+  <div class="card" style="border-left:3px solid var(--accent2);cursor:pointer;" class="method-home-card" data-page="falsa-posicion">
+    <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.75rem;">
+      <span style="font-size:1.5rem;">📉</span>
+      <div>
+        <div style="font-weight:700;font-size:0.95rem;">Falsa Posición</div>
+        <span class="badge badge-amber">Cerrado</span>
+      </div>
+    </div>
+    <p style="font-size:0.82rem;color:var(--text-muted);">Mejora de la bisección. Usa la línea secante para encontrar una mejor aproximación del cero.</p>
+    <div style="margin-top:1rem;font-size:0.75rem;color:var(--text-dim);font-family:var(--font-mono);">xr = xu - f(xu)·(xl-xu)/(f(xl)-f(xu))</div>
+  </div>
+
+  <div class="card" style="border-left:3px solid var(--accent3);cursor:pointer;" data-page="newton">
+    <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.75rem;">
+      <span style="font-size:1.5rem;">⚡</span>
+      <div>
+        <div style="font-weight:700;font-size:0.95rem;">Newton-Raphson</div>
+        <span class="badge badge-green">Abierto</span>
+      </div>
+    </div>
+    <p style="font-size:0.82rem;color:var(--text-muted);">Método abierto de convergencia cuadrática. Requiere derivada. El más rápido cuando converge.</p>
+    <div style="margin-top:1rem;font-size:0.75rem;color:var(--text-dim);font-family:var(--font-mono);">x_{i+1} = x_i - f(x_i)/f'(x_i)</div>
+  </div>
+
+  <div class="card" style="border-left:3px solid #b794f4;cursor:pointer;" data-page="secante">
+    <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.75rem;">
+      <span style="font-size:1.5rem;">📏</span>
+      <div>
+        <div style="font-weight:700;font-size:0.95rem;">Secante</div>
+        <span class="badge" style="background:rgba(183,148,244,0.15);color:#b794f4;">Abierto</span>
+      </div>
+    </div>
+    <p style="font-size:0.82rem;color:var(--text-muted);">Similar a NR pero sin derivada. Usa dos puntos para aproximar la derivada numéricamente.</p>
+    <div style="margin-top:1rem;font-size:0.75rem;color:var(--text-dim);font-family:var(--font-mono);">x_{i+1} = x_i - f(x_i)(x_{i-1}-x_i)/(f(x_{i-1})-f(x_i))</div>
+  </div>
+
+  <div class="card" style="border-left:3px solid #f687b3;cursor:pointer;" data-page="punto-fijo">
+    <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.75rem;">
+      <span style="font-size:1.5rem;">🔁</span>
+      <div>
+        <div style="font-weight:700;font-size:0.95rem;">Punto Fijo</div>
+        <span class="badge" style="background:rgba(246,135,179,0.15);color:#f687b3;">Iterativo</span>
+      </div>
+    </div>
+    <p style="font-size:0.82rem;color:var(--text-muted);">Reescribe f(x)=0 como x=g(x) e itera. Converge si |g'(x)| &lt; 1 cerca de la raíz.</p>
+    <div style="margin-top:1rem;font-size:0.75rem;color:var(--text-dim);font-family:var(--font-mono);">x_{i+1} = g(x_i)</div>
+  </div>
+
+  <div class="card" style="border-left:3px solid var(--accent4);cursor:pointer;" data-page="muller">
+    <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.75rem;">
+      <span style="font-size:1.5rem;">🧮</span>
+      <div>
+        <div style="font-weight:700;font-size:0.95rem;">Müller</div>
+        <span class="badge badge-red">Abierto</span>
+      </div>
+    </div>
+    <p style="font-size:0.82rem;color:var(--text-muted);">Usa una parábola que pasa por tres puntos. Encuentra raíces reales y complejas.</p>
+    <div style="margin-top:1rem;font-size:0.75rem;color:var(--text-dim);font-family:var(--font-mono);">Ajuste cuadrático → raíz de parábola</div>
+  </div>
+
+  <div class="card" style="border-left:3px solid var(--accent2);cursor:pointer;" data-page="comparacion">
+    <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.75rem;">
+      <span style="font-size:1.5rem;">📊</span>
+      <div>
+        <div style="font-weight:700;font-size:0.95rem;">Comparación</div>
+        <span class="badge badge-amber">Todos</span>
+      </div>
+    </div>
+    <p style="font-size:0.82rem;color:var(--text-muted);">Ejecuta todos los métodos sobre la misma función y compara errores, iteraciones y velocidad de convergencia.</p>
+    <div style="margin-top:1rem;font-size:0.75rem;color:var(--text-dim);font-family:var(--font-mono);">Gráficas combinadas de error vs iteración</div>
+  </div>
+
+</div>
+
+<!-- Quick start -->
+<div class="card card-accent">
+  <div class="section-title">Inicio rápido</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;">
+    <div class="step-row">
+      <div class="step-num">1</div>
+      <div class="step-content">Selecciona un método en la barra de navegación superior.</div>
+    </div>
+    <div class="step-row">
+      <div class="step-num">2</div>
+      <div class="step-content">Ingresa tu función f(x) usando notación matemática estándar.</div>
+    </div>
+    <div class="step-row">
+      <div class="step-num">3</div>
+      <div class="step-content">Configura los parámetros (intervalo, tolerancia, iteraciones).</div>
+    </div>
+    <div class="step-row">
+      <div class="step-num">4</div>
+      <div class="step-content">Ejecuta y visualiza la gráfica, tabla de iteraciones y errores.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Examples supported -->
+<div style="margin-top:2rem;">
+  <div class="section-title">Tipos de funciones soportadas</div>
+  <div class="grid-2">
+    <div>
+      <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:0.75rem;">Escribe la función en el campo f(x). Ejemplos:</p>
+      <div class="formula-box">
+        <div class="formula-title">Algebraica / Polinómica</div>
+        2*x^3 - 7*x + 3
+      </div>
+      <div class="formula-box">
+        <div class="formula-title">Trigonométrica</div>
+        sin(x) - x/2
+      </div>
+    </div>
+    <div>
+      <div class="formula-box" style="margin-top:1.45rem;">
+        <div class="formula-title">Exponencial / Logarítmica</div>
+        exp(-x) - x &nbsp;|&nbsp; log(x+1) - 2*x + 4
+      </div>
+      <div class="formula-box">
+        <div class="formula-title">Compuesta</div>
+        x*cos(x) - 2*x^2 + 3*x - 1
+      </div>
+    </div>
+  </div>
+</div>
